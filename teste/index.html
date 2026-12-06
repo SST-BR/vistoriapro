@@ -104,6 +104,9 @@ a.btn{text-decoration:none;color:var(--ink)}a.btn.main{color:#fff}
 .stage{position:relative;max-width:620px;margin:0 auto;background:#fff;border-radius:10px;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .stage.edit{touch-action:none;outline:2px dashed var(--yel);outline-offset:-2px}
 .stage img{width:100%;display:block;pointer-events:none}
+.stage .ilus{pointer-events:none}.stage .ilus svg,.zil svg{width:100%;height:auto;display:block}
+.zoom.aberta{background-color:#f3f3f3}
+.zil{position:absolute;left:0;top:0;pointer-events:none}
 .ph{aspect-ratio:1/1;display:grid;place-items:start center;text-align:center;color:#5c6a74;padding:6% 14%;background:repeating-linear-gradient(0deg,#f4f6f8 0 1px,transparent 1px 28px),repeating-linear-gradient(90deg,#f4f6f8 0 1px,#fff 1px 28px);font-size:15px}
 .ph>div{background:rgba(255,255,255,.94);border-radius:8px;padding:10px 12px;position:relative;z-index:1}
 .ph strong{display:block;font:700 22px "Barlow Condensed",sans-serif;color:#1f2a33;margin-bottom:6px}
@@ -198,7 +201,7 @@ a.btn{text-decoration:none;color:var(--ink)}a.btn.main{color:#fff}
       <div id="photoTools">
         <div class="tools">
           <label class="tb">Trocar foto<input type="file" accept="image/*" capture="environment" id="photoIn"></label>
-          <button class="tb" id="editBtn" aria-pressed="false">Ajustar posições</button>
+          <button class="tb" id="ilusBtn" hidden>Usar imagem padrão</button><button class="tb" id="editBtn" aria-pressed="false">Ajustar posições</button>
           <button class="tb" id="resetPos" hidden>Voltar ao padrão</button>
           <span id="posMsg"></span>
         </div>
@@ -293,7 +296,7 @@ a.btn{text-decoration:none;color:var(--ink)}a.btn.main{color:#fff}
     <div class="card box"><h3>Máquinas e equipamentos interditados para uso</h3><div class="scroll"><table class="tbl stack" id="tBlk"></table></div></div>
   </div>
   <div class="card box"><h3>Pendências mais antigas</h3><div class="scroll"><table class="tbl stack" id="tOld"></table></div></div>
-  <div class="card box p-auditoria" style="margin-top:14px"><h3>Auditoria das vistorias de equipamentos</h3><p class="small mut">Sinais de vistoria feita sem estar no local. Visível só para quem tem a permissão de auditoria. Em vermelho: abaixo do esperado.</p><div class="scroll"><table class="tbl stack" id="tAud"></table></div>
+  <div class="card box p-auditoria" style="margin-top:14px"><h3>Auditoria das vistorias de equipamentos</h3><p class="small mut">Sinais de vistoria feita sem estar no local. Visível só para quem tem a permissão de auditoria. Em vermelho: abaixo do esperado. <span id="audNota"></span></p><div class="scroll"><table class="tbl stack" id="tAud"></table></div>
   <h3 style="margin-top:14px">Vistorias com dois ou mais sinais</h3><div class="scroll"><table class="tbl stack" id="tAud2"></table></div></div>
 </section>
 
@@ -388,8 +391,9 @@ a.btn{text-decoration:none;color:var(--ink)}a.btn.main{color:#fff}
 </div>
 <div class="dlg" id="dlg" hidden><div class="card" id="dlgBox" role="dialog" aria-modal="true"></div></div>
 
-<script src="libs.js?v=1.0.0"></script>
-<script src="app.js?v=1.0.0"></script>
+<script src="libs.js?v=1.2.0"></script>
+<script src="imagens.js?v=38202429"></script>
+<script src="app.js?v=1.2.0"></script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 </body>
 </html>
