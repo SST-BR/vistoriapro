@@ -678,11 +678,15 @@ textarea.pv-in{min-height:72px;resize:vertical}
 .pv-hist li::after{content:"";position:absolute;left:7.5px;top:15px;bottom:0;width:1px;background:var(--line)}.pv-hist li:last-child::after{display:none}
 .pv-hist small{display:block;color:var(--mut);font-size:12px}
 .pv .btn.go{background:linear-gradient(135deg,#059669,#10b981)}
+/* barra de baixo mais discreta: vidro escuro translúcido com desfoque (leitura garantida pelo desfoque e pelo contorno) */
+.navb{background:rgba(17,24,39,.62);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border:1px solid rgba(255,255,255,.10);box-shadow:0 12px 30px -14px rgba(17,24,39,.45)}
+.navb a{color:#d1d5db}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.navb{background:rgba(17,24,39,.9)}}
 
 </style>
-<script src="libs.js?v=1.4.1"></script>
+<script src="libs.js?v=1.4.2"></script>
 <script src="imagens.js?v=38202429"></script>
-<script src="app.js?v=1.4.1"></script>
+<script src="app.js?v=1.4.2"></script>
 
 </body>
 </html>
