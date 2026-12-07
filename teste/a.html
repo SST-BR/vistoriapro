@@ -96,7 +96,7 @@ const cor=v=>v==null?"#94a3b8":v>=90?"#10b981":v>=70?"#f59e0b":"#ef4444";
 const PAPEL={ger:"Gerente da unidade",lid:"Líder do setor"};
 const b64u=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
 const b64uDec=s=>{s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";return Uint8Array.from(atob(s),c=>c.charCodeAt(0))};
-let V=null,etapa="rel",CT={},envio=false,erro="",BIO=false;
+let V=null,etapa="rel",CT={},envio=false,erro="",BIO=false,POR="";
 async function api(acao,dados){let r;try{r=await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({acao,dados})})}catch(e){throw new Error("Sem conexão. Verifique a internet e tente de novo.")}
  const j=await r.json().catch(()=>({ok:false,erro:"Resposta inválida do servidor."}));if(!j.ok)throw new Error(j.erro||"Erro no servidor.");return j}
 function fim(icone,tit,txt,cinza){$("#tit").textContent=tit;$("#sub2").textContent="";m.innerHTML=`<div class="fim"><div class="ok ${cinza?"cinza":""}">${icone}</div><h2>${esc(tit)}</h2><p>${txt}</p></div>`}
@@ -121,19 +121,22 @@ function rel(){const r=RES[V.res]||RES.ok,it=V.it||[],ncI=it.map((x,i)=>[x,i]).f
   <div class="meta">${esc(V.pn[x[0]]||"")}${a?" · pendência aberta"+(a.prazo?" · prazo "+br(a.prazo):"")+(a.resp?" · responsável: "+esc(a.resp):""):""}</div></div>`}).join(""):'<p class="meta">Nenhum.</p>'}</div>
  <div class="blk"><h2>Itens conformes e não aplicáveis (${okI.length})</h2>${(L=>`<ul class="okl">${L.slice(0,5).join("")}</ul>${L.length>5?`<details><summary>Ver os outros ${L.length-5}</summary><ul class="okl">${L.slice(5).join("")}</ul></details>`:""}`)(okI.map(([x])=>`<li class="${x[2]=="na"?"na":"ok"}"><i>${x[2]=="na"?"–":"✓"}</i><span>${esc(x[1])}${x[5]!=null&&x[5]!==""?": <b>"+esc(x[5])+"</b>":""}<br><small style="color:var(--sub)">${esc(V.pn[x[0]]||"")}${x[2]=="na"?" · não se aplica":""}</small></span></li>`))}</div>
  ${V.fotoEq?`<div class="blk"><h2>Foto do equipamento</h2><img class="fot" src="${V.fotoEq}" alt="Foto do equipamento"></div>`:""}
- <div class="blk"><h2>Assinaturas</h2>${V.outros.map(o=>`<div class="man"><b>${esc(o.nome)} · ${PAPEL[o.papel]||""}</b><br>${o.st=="ok"?"Concordou em "+dh(o.em):o.st=="ct"?"Não concordou em "+dh(o.em):"Aguardando"+(V.prazo?" · prazo até "+dh(V.prazo):"")}</div>`).join("")}
+ <div class="blk"><h2>Assinaturas</h2>${V.outros.map(o=>`<div class="man"><b>${esc(o.nome)} · ${PAPEL[o.papel]||""}</b><br>${o.por?"Assinado por "+esc(o.por)+" · ":""}${o.st=="ok"?"Concordou em "+dh(o.em):o.st=="ct"?"Não concordou em "+dh(o.em):"Aguardando"+(V.prazo?" · prazo até "+dh(V.prazo):"")}</div>`).join("")}
   <p class="meta">Código de integridade <span class="code">${esc(V.hash.replace(/(.{4})/g,"$1 ").trim())}</span>. Se o relatório for alterado depois da assinatura, o código muda.</p>
   <p class="meta so-print">Assinatura eletrônica nos termos da MP 2.200-2/2001 (art. 10, § 2º) e da Lei 14.063/2020. Gerado em ${dh(new Date().toISOString())}.</p></div>`}
 function desenha(){$("#tit").textContent=(V.eq?V.eq+" · ":"")+V.mn;$("#sub").textContent="Relatório da vistoria";$("#sub2").textContent=V.fil+" · "+V.sec+" · "+br(V.data);let h="";
  const er=`<p class="erro" role="alert">${esc(erro)}</p>`;
- if(etapa=="rel")h=`<div class="aviso nao-print">Olá, ${esc(V.eu.nome)}. Confira a vistoria abaixo, com as fotos, e diga se concorda.</div>`+rel()+`<div class="col nao-print">${er}
+ if(etapa=="rel")h=`<div class="aviso nao-print">${POR?`Assinando como <b>${esc(POR)}</b>, no lugar de ${esc(V.eu.nome)} (${PAPEL[V.eu.papel]||""}).`:`Olá, ${esc(V.eu.nome)}.`} Confira a vistoria abaixo, com as fotos, e diga se concorda.<br><button class="lnk" style="padding:6px 0 0" data-a="nome">${POR?"Corrigir o nome":"Não é você? Toque aqui"}</button></div>`+rel()+`<div class="col nao-print">${er}
   <button class="bt" data-a="ok" ${envio?"disabled":""}>${envio?"Enviando…":BIO?"Concordo e assino":"Concordo e assino"}</button>
   <button class="bt sec" data-a="ct">Não concordo</button><button class="lnk" data-a="pdf">⬇ Baixar PDF</button>
   <p class="meta" style="text-align:center">${BIO?"Ao assinar, o celular pede a sua digital, o Face ID ou a senha de desbloqueio. A biometria não sai do seu celular.":"Este celular não oferece biometria para sites. A assinatura será registrada com a sua confirmação."}</p></div>`;
  if(etapa=="semBio")h=`<div class="blk"><h2>Assinar sem biometria</h2><p>${BIO?"A confirmação pela biometria não funcionou neste celular.":"Este celular não oferece biometria para sites."} Você pode assinar com a sua confirmação; fica registrado que foi sem biometria.</p>
-  <label class="ck2"><input type="checkbox" id="ckSb"> Eu, ${esc(V.eu.nome)}, li o relatório e concordo com o resultado da vistoria.</label>${er}
+  <label class="ck2"><input type="checkbox" id="ckSb"> Eu, ${esc(POR||V.eu.nome)}, li o relatório e concordo com o resultado da vistoria.</label>${er}
   <div class="bts"><button class="bt sec" data-a="rel">Voltar</button><button class="bt" data-a="okSb" ${envio?"disabled":""}>${envio?"Enviando…":"Assinar"}</button></div>
   ${BIO?'<button class="lnk" data-a="reg" style="width:100%">Cadastrar a biometria deste celular e tentar de novo</button>':""}</div>`;
+ if(etapa=="nome")h=`<div class="blk"><h2>Quem está assinando?</h2><p>O link foi enviado para ${esc(V.eu.nome)} (${PAPEL[V.eu.papel]||""}). Se você está no lugar dessa pessoa, escreva o seu nome completo. Fica registrado no relatório que você assinou no lugar dela.</p>
+  <input class="campo" id="porN" value="${esc(POR)}" placeholder="Seu nome completo" autocomplete="name">${er}
+  <div class="bts" style="margin-top:12px"><button class="bt sec" data-a="rel">Voltar</button><button class="bt" data-a="porOk">Continuar</button></div></div>`;
  if(etapa=="ct"){const it=V.it||[],ord=it.map((x,i)=>[x,i]).sort((a,b)=>(a[0][2]=="nc"?0:1)-(b[0][2]=="nc"?0:1));
   h=`<div class="blk"><h2>De quais itens você discorda?</h2><p class="meta" style="margin-top:0">Marque os itens e diga o motivo de cada um. O técnico vai verificar no local.</p>
   ${ord.map(([x,i])=>{const on=CT[i]!=null;return `<div class="ctit ${on?"on":""}"><label><input type="checkbox" data-ct="${i}" ${on?"checked":""}><span>${esc(x[1])}<br><small style="color:var(--sub);font-weight:600">${esc(V.pn[x[0]]||"")} · marcado como ${stTxt(x[2]).toLowerCase()}</small></span></label>${on?`<textarea class="campo" data-ctm="${i}" placeholder="Por que discorda?">${esc(CT[i])}</textarea>`:""}</div>`}).join("")}
@@ -149,7 +152,7 @@ async function registrar(){const u=new Uint8Array(16);crypto.getRandomValues(u);
 async function provar(){const c=await navigator.credentials.get({publicKey:{challenge:chal(),allowCredentials:V.creds.map(id=>({type:"public-key",id:b64uDec(id),transports:["internal","hybrid"]})),userVerification:"required",timeout:90000}});
  const r=c.response;return{cdj:b64u(r.clientDataJSON),ad:b64u(r.authenticatorData),sig:b64u(r.signature),id:c.id}}
 async function assinar(dados){envio=true;erro="";desenha();
- try{const g=await geo();await api("ass.assinar",Object.assign({t:T,via:VIA,ua:navigator.userAgent,geo:g},dados));
+ try{const g=await geo();await api("ass.assinar",Object.assign({t:T,via:VIA,ua:navigator.userAgent,geo:g,por:POR},dados));
   fim("✓",dados.acao=="ok"?"Assinatura registrada":"Contestação enviada",dados.acao=="ok"?"Obrigado. O técnico de segurança recebeu a confirmação.":"O técnico de segurança vai verificar no local os itens que você apontou.")}
  catch(e){envio=false;erro=e.message;desenha()}}
 async function concordo(forcarReg){erro="";if(!BIO){etapa="semBio";desenha();return}
@@ -160,6 +163,8 @@ document.addEventListener("click",async e=>{const z=e.target.closest(".fot");if(
  const zz=e.target.closest(".zoom");if(zz){zz.remove();return}
  const b=e.target.closest("[data-a]");if(!b||envio)return;const a=b.dataset.a;
  if(a=="pdf"){const d=document.querySelector("details");if(d)d.open=true;window.print();return}
+ if(a=="nome"){etapa="nome";erro="";desenha();setTimeout(()=>{const n=$("#porN");n&&n.focus()},50);return}
+ if(a=="porOk"){const n=$("#porN").value.trim().replace(/\s+/g," ");if(n&&n.length<5){erro="Escreva o nome completo.";desenha();return}POR=n&&n!==V.eu.nome?n:"";etapa="rel";erro="";desenha();window.scrollTo(0,0);return}
  if(a=="rel"||a=="ct"){etapa=a;erro="";desenha();window.scrollTo(0,0);return}
  if(a=="ok")return concordo(false);
  if(a=="reg"){etapa="rel";return concordo(true)}
