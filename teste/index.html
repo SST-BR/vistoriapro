@@ -732,11 +732,25 @@ textarea.pv-in{min-height:72px;resize:vertical}
 .agd.on{background:var(--grad);border-color:transparent;color:#fff}.agd.on b,.agd.on small{color:#fff}
 .aggrp{margin-bottom:10px}.aggrp-cab{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:800;margin:10px 4px 6px;text-transform:capitalize}
 .aggrp-cab small{color:var(--mut);font-weight:700;margin-left:4px}.aggrp-cab span{background:var(--sec);color:var(--sec-txt);border-radius:99px;padding:1px 9px;font-size:12px}
+/* fase 4: nota, assinatura, ranking, responsáveis */
+.ntcard,.ascard,.prescard{padding:16px 18px}.ntcard{margin-top:12px}.ntop{display:flex;gap:16px;align-items:center;margin-bottom:8px}
+.anelN{position:relative;width:96px;height:96px;flex:none}.anelN svg{width:100%;height:100%}.anelN b{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:28px;font-weight:800;line-height:1}.anelN small{font-size:11px;color:var(--mut);font-weight:700;margin-top:2px}
+.ntparte{display:flex;align-items:center;gap:8px;margin:7px 0;font-size:13px}.ntparte span{flex:1;font-weight:600}.ntparte em{width:38%;height:8px;border-radius:99px;background:light-dark(#e5e7f2,#252d4a);overflow:hidden;font-style:normal}.ntparte em i{display:block;height:100%;border-radius:99px}.ntparte b{width:30px;text-align:right}
+.ascard{margin-top:12px}.ascard h3{margin:0 0 8px}
+.asl{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}.asl:first-of-type{border-top:0}.asl>div{flex:1;min-width:0}.asl b{display:block;font-size:14px}.asl small{display:block;color:var(--mut);font-size:12.5px;margin-top:2px}
+.asd{width:28px;height:28px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;background:var(--c)}
+.asbts{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px 38px}.asbts .btn{flex:1;min-width:140px}
+.rkcards{display:grid;grid-template-columns:1fr;gap:8px;grid-column:1/-1}@media(min-width:700px){.rkcards{grid-template-columns:1fr 1fr}}
+.rkl{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}.rkl:first-child{border-top:0}.rkl>div:nth-child(2){flex:1;min-width:0}.rkl b{display:block;font-size:14px}.rkl small{color:var(--mut);font-size:12px}
+.rkp{width:34px;height:34px;border-radius:12px;flex:none;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;background:var(--campo)}.rkp.top{background:linear-gradient(135deg,#f59e0b,#fbbf24);color:#fff}
+.rkn{font-size:24px;font-weight:800;text-align:right;line-height:1.1}.rkn small{display:block}
+.kv4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}.kv4>div{background:var(--campo);border-radius:10px;padding:6px 8px}.kv4 small{display:block;color:var(--mut);font-size:11px;font-weight:700}.kv4 b{font-size:14px}.kv4 .ruim b{color:var(--nc)}
+.lf-det .rfl{display:grid;grid-template-columns:1fr;gap:6px;padding:8px 0;border-top:1px solid var(--line)}.lf-det .rfl b{font-size:13px}@media(min-width:600px){.lf-det .rfl{grid-template-columns:140px 1fr 160px;align-items:center}}
 
 </style>
-<script src="libs.js?v=1.6.5"></script>
+<script src="libs.js?v=1.7.0"></script>
 <script src="imagens.js?v=38202429"></script>
-<script src="app.js?v=1.6.5"></script>
+<script src="app.js?v=1.7.0"></script>
 
 </body>
 </html>

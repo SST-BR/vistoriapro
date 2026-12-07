@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#4f46e5">
+<title>Vistoria para assinar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--grad:linear-gradient(135deg,#4f46e5 0%,#3b5bdb 55%,#2563eb 100%);--fundo:light-dark(#eef1f8,#0b1020);--cartao:light-dark(#fff,#151b2e);--txt:light-dark(#111827,#e5e7eb);--sub:light-dark(#6b7280,#9ca3af);
+--borda:light-dark(#e4e7ef,#262f4a);--campo:light-dark(#f8fafc,#101629);--sec:light-dark(#eef0ff,#1f2547);--sec-txt:light-dark(#4338ca,#c7d2fe);--ok:#10b981;--nc:#ef4444;--okbg:light-dark(#e7f8f1,#0f2e25);--ncbg:light-dark(#fdeaea,#3a1717);--sombra:light-dark(rgba(17,24,39,.08),rgba(0,0,0,.45))}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fundo);color:var(--txt)}
+button,input,textarea{font-family:inherit}
+.topo{background:var(--grad);color:#fff;padding:18px 18px 20px;border-radius:0 0 24px 24px;box-shadow:0 10px 30px -12px rgba(67,56,202,.55)}
+.topo small{opacity:.85;font-size:12.5px;font-weight:600}.topo h1{margin:2px 0 0;font-size:19px;font-weight:800;line-height:1.25}
+main{max-width:560px;margin:0 auto;padding:16px 14px 40px}
+.cartao{background:var(--cartao);border-radius:20px;padding:14px 16px;margin-bottom:12px;box-shadow:0 8px 24px -14px var(--sombra),0 1px 2px var(--sombra)}
+.prob{display:flex;gap:12px;align-items:flex-start}.prob>div{flex:1;min-width:0}
+.fig{width:104px;height:104px;border-radius:16px;flex:none;overflow:hidden;background:var(--campo)}.fig img{width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in}
+.prob p{margin:0 0 6px;font-size:15.5px;font-weight:700;line-height:1.35}.prob small{color:var(--sub);font-size:13px;display:block;line-height:1.4}
+.crit{display:inline-block;font-size:10.5px;font-weight:800;background:var(--ncbg);color:var(--nc);border-radius:99px;padding:2px 8px;margin-bottom:6px}
+.dica{background:var(--sec);border-radius:12px;padding:10px 12px;margin:10px 0 0;font-size:13.5px;line-height:1.45}
+.prazo{display:flex;justify-content:space-between;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid var(--borda);font-size:14px}.prazo b{font-size:15px}.prazo.venc b{color:var(--nc)}
+.rot{font-size:12.5px;font-weight:800;color:var(--sub);margin:0 0 8px}
+.esc{display:flex;flex-direction:column;gap:10px}
+.esc button{border:0;border-radius:20px;min-height:68px;padding:12px 16px;display:flex;align-items:center;gap:14px;text-align:left;font-size:16.5px;font-weight:800;color:#fff;cursor:pointer}
+.esc button small{display:block;font-size:13px;font-weight:600;opacity:.92}
+.esc i{font-style:normal;font-size:22px;width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;flex:none}
+.e1{background:linear-gradient(135deg,#059669,#10b981)}.e2{background:linear-gradient(135deg,#d97706,#f59e0b)}.e3{background:linear-gradient(135deg,#475569,#64748b)}
+.campo{width:100%;border:1.5px solid var(--borda);background:var(--campo);color:var(--txt);border-radius:14px;padding:12px;font-size:16px}
+textarea.campo{min-height:84px;resize:vertical}
+.cam{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:130px;border:2px dashed #6366f1;background:var(--sec);color:var(--sec-txt);border-radius:18px;font-weight:800;font-size:15.5px;overflow:hidden;cursor:pointer}
+.cam small{font-weight:600;font-size:12.5px;opacity:.85}.cam input{position:absolute;inset:0;opacity:0}
+.cam.tem{border-style:solid;border-color:var(--ok);padding:0}.cam img{width:100%;max-height:300px;object-fit:cover;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.ch{border:1.5px solid var(--borda);background:var(--campo);color:var(--txt);border-radius:999px;padding:9px 14px;font-size:14.5px;font-weight:600;min-height:44px;cursor:pointer}
+.ch.on{background:var(--grad);color:#fff;border-color:transparent}
+.bts{display:flex;gap:10px;margin-top:4px}
+.bt{flex:1;border:0;border-radius:16px;min-height:54px;font-size:16px;font-weight:800;color:#fff;background:var(--grad);cursor:pointer}
+.bt.sec{background:var(--sec);color:var(--sec-txt)}.bt:disabled{opacity:.55}
+.fim{text-align:center;padding:40px 16px}.fim .ok{width:80px;height:80px;border-radius:50%;background:var(--okbg);color:var(--ok);font-size:42px;display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+.fim .ok.cinza{background:var(--sec);color:var(--sec-txt)}
+.fim h2{margin:0 0 8px;font-size:21px}.fim p{margin:0;color:var(--sub);font-size:14.5px;line-height:1.5}
+.dev{background:light-dark(#fce7f3,#3d1028);color:light-dark(#9d174d,#fbcfe8);border-radius:14px;padding:12px;font-size:14px;margin-bottom:12px}
+.aviso{background:light-dark(#ecfeff,#0b2e36);color:light-dark(#0e7490,#67e8f9);border-radius:14px;padding:10px 12px;font-size:13.5px;margin-bottom:12px}
+.erro{color:var(--nc);font-size:14px;font-weight:700;min-height:20px;margin:8px 2px}
+.zoom{position:fixed;inset:0;background:rgba(0,0,0,.9);display:flex;align-items:center;justify-content:center;z-index:9}.zoom img{max-width:100%;max-height:100%}
+.rod{text-align:center;color:var(--sub);font-size:12px;margin-top:18px}
+
+.blk{background:var(--cartao);border-radius:18px;padding:14px;margin:0 0 12px;box-shadow:0 8px 22px -14px var(--sombra),0 1px 2px var(--sombra);font-size:14px;line-height:1.45}
+.blk h2{margin:0 0 10px;font-size:15px;font-weight:800}
+.dados{display:grid;grid-template-columns:1fr 1fr;gap:8px}.dados div{background:var(--campo);border-radius:10px;padding:7px 9px}.dados small{display:block;color:var(--sub);font-size:11px;font-weight:700}.dados b{font-size:13.5px}
+.res{display:flex;gap:14px;align-items:flex-start}.res .n{font-size:42px;font-weight:800;line-height:1;flex:none;text-align:center;min-width:68px}.res .n small{font-size:12px;color:var(--sub);font-weight:700;display:block}
+.stamp{display:inline-block;font-weight:800;font-size:12px;border-radius:8px;padding:4px 9px;color:#fff}
+.parte{display:flex;align-items:center;gap:8px;margin:7px 0;font-size:13px}.parte span{flex:1;font-weight:600}.parte em{width:38%;height:8px;border-radius:99px;background:light-dark(#e5e7f2,#252d4a);overflow:hidden;font-style:normal}.parte em i{display:block;height:100%;border-radius:99px}.parte b{width:30px;text-align:right}
+.ncit{border:1.5px solid light-dark(#fecaca,#5b2222);background:var(--ncbg);border-radius:14px;padding:10px;margin-bottom:10px}
+.ncit .t{display:flex;gap:6px;align-items:flex-start;margin-bottom:6px}.ncit .t b{flex:1}
+.crit2{display:inline-block;font-size:10px;font-weight:800;background:#dc2626;color:#fff;border-radius:99px;padding:2px 7px;white-space:nowrap}
+.fot{display:block;width:100%;border-radius:10px;cursor:zoom-in;margin-top:6px}
+.meta{font-size:12.5px;color:var(--sub);margin-top:6px}
+.okl{margin:0;padding:0;list-style:none}.okl li{padding:6px 0;border-top:1px solid var(--borda);display:flex;gap:8px;font-size:13px}.okl li:first-child{border-top:0}
+.okl i{font-style:normal;font-weight:800;width:20px;flex:none}.okl .ok i{color:#059669}.okl .na i{color:var(--sub)}
+details summary{cursor:pointer;font-weight:700;color:var(--sec-txt);font-size:13.5px;margin-top:6px}
+.man{background:var(--campo);border-radius:10px;padding:9px 11px;margin:8px 0;font-size:13px}
+.code{font-family:ui-monospace,Menlo,monospace;font-size:12px;background:var(--campo);padding:2px 6px;border-radius:6px}
+.ctit{border:1.5px solid var(--borda);border-radius:14px;padding:10px;margin-bottom:8px}.ctit.on{border-color:var(--nc);background:var(--ncbg)}
+.ctit label{display:flex;gap:10px;align-items:flex-start;font-weight:700;font-size:14px;cursor:pointer}.ctit input[type=checkbox]{width:22px;height:22px;flex:none;margin:0}
+.ctit textarea{margin-top:8px}
+.col{display:flex;flex-direction:column;gap:10px}
+.lnk{background:none;border:0;color:var(--sec-txt);font-weight:700;font-size:14.5px;padding:10px;cursor:pointer;text-decoration:underline}
+.ck2{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:6px 0 12px}.ck2 input{width:22px;height:22px;flex:none;margin:0}
+.so-print{display:none}
+@media print{@page{size:A4;margin:14mm}
+ :root{color-scheme:light}body{background:#fff;color:#111;font-family:Arial,sans-serif}
+ .topo{background:none;color:#111;box-shadow:none;border-bottom:3px solid #4f46e5;border-radius:0;padding:0 0 8px}
+ main{max-width:none;padding:10px 0}.blk{box-shadow:none;border:1px solid #d5dbe0;break-inside:avoid;border-radius:8px}
+ .nao-print{display:none!important}.so-print{display:block}details>*{display:block}details summary{display:none}
+ .fot{max-width:48%;display:inline-block;margin-right:2%}
+}
+</style>
+</head>
+<body>
+<header class="topo"><small id="sub">Vistoria para assinar</small><h1 id="tit">Carregando…</h1><small id="sub2"></small></header>
+<main id="m"><div class="fim"><p>Carregando o relatório…</p></div></main>
+<script>
+(()=>{"use strict";
+const API="https://script.google.com/macros/s/AKfycbyeWkJye10sYbLv_pwmY2EkLMgkQfjVzHSWGLI78HIZzF5mH6vF9IOV9N59Y0f2ETQ9WA/exec",H=location.hash.slice(1),T=H.split(".")[0],VIA=H.endsWith(".q")?"qr":"link",$=s=>document.querySelector(s),m=$("#m");
+const esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const br=s=>s?s.slice(8,10)+"/"+s.slice(5,7)+"/"+s.slice(0,4):"";
+const hm=t=>t?new Date(t).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}):"";
+const dh=t=>t?new Date(t).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"}):"";
+const cor=v=>v==null?"#94a3b8":v>=90?"#10b981":v>=70?"#f59e0b":"#ef4444";
+const PAPEL={ger:"Gerente da unidade",lid:"Líder do setor"};
+const b64u=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+const b64uDec=s=>{s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";return Uint8Array.from(atob(s),c=>c.charCodeAt(0))};
+let V=null,etapa="rel",CT={},envio=false,erro="",BIO=false;
+async function api(acao,dados){let r;try{r=await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({acao,dados})})}catch(e){throw new Error("Sem conexão. Verifique a internet e tente de novo.")}
+ const j=await r.json().catch(()=>({ok:false,erro:"Resposta inválida do servidor."}));if(!j.ok)throw new Error(j.erro||"Erro no servidor.");return j}
+function fim(icone,tit,txt,cinza){$("#tit").textContent=tit;$("#sub2").textContent="";m.innerHTML=`<div class="fim"><div class="ok ${cinza?"cinza":""}">${icone}</div><h2>${esc(tit)}</h2><p>${txt}</p></div>`}
+async function carregar(){if(!T){fim("!","Link incompleto","Abra o link completo que chegou pelo WhatsApp ou leia o QR code de novo.",1);return}
+ try{V=(await api("ass.ver",{t:T})).v;
+  if(V.eu.st!="ag"){fim("✓","Já respondido","Você já respondeu esta vistoria.");return}
+  try{BIO=!!(window.PublicKeyCredential&&await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable())}catch(e){BIO=false}
+  desenha()}
+ catch(e){fim("!","Link indisponível",esc(e.message),1)}}
+const RES={block:["INTERDITADA PARA USO","#dc2626","Item crítico não conforme: não usar até a correção e um novo checklist conforme."],pend:["LIBERADA COM PENDÊNCIAS","#d97706","Os itens críticos estão conformes; as pendências têm prazo e responsável."],ok:["LIBERADA","#059669","Todos os itens conformes ou não aplicáveis."]};
+function stTxt(s){return s=="ok"?"Conforme":s=="nc"?"Não conforme":s=="na"?"Não se aplica":"Respondido"}
+function rel(){const r=RES[V.res]||RES.ok,it=V.it||[],ncI=it.map((x,i)=>[x,i]).filter(([x])=>x[2]=="nc"),okI=it.map((x,i)=>[x,i]).filter(([x])=>x[2]!="nc");
+ const fotoNc=t=>{const a=(V.ncs||[]).find(n=>n.item==t);return a};
+ const d=V.nAnt!=null&&V.nota!=null?V.nota-V.nAnt:null;
+ return `<div class="blk"><div class="res">${V.nota!=null?`<div class="n" style="color:${cor(V.nota)}">${V.nota}<small>de 100</small></div>`:""}<div><span class="stamp" style="background:${r[1]}">${r[0]}</span><p style="margin:6px 0 0;font-size:13.5px">${r[2]}</p>
+  ${d!=null?`<p class="meta">Vistoria anterior: nota ${V.nAnt} (${d<0?"▼":d>0?"▲":"="} ${Math.abs(d)} ponto${Math.abs(d)==1?"":"s"}).</p>`:""}</div></div></div>
+ <div class="blk"><h2>Dados da vistoria</h2><div class="dados"><div><small>Vistoriador</small><b>${esc(V.tst)}</b></div><div><small>Checklist</small><b>${esc(V.mn)}</b></div>
+  ${V.eq?`<div><small>Equipamento</small><b>${esc(V.eq)}${V.qr?" · lido pelo QR":""}</b></div>`:""}<div><small>Data e horário</small><b>${br(V.data)}${V.t0?" "+hm(V.t0)+" a "+hm(V.t1):""}</b></div>
+  ${V.dur?`<div><small>Duração</small><b>${Math.max(1,Math.round(V.dur/60))} min · ${V.nit} itens</b></div>`:""}<div><small>Local</small><b>${V.geo?"Registrado pelo GPS":"Sem GPS"}</b></div></div></div>
+ ${(V.pn||[]).some((n,k)=>V.np[k]!=null)?`<div class="blk"><h2>Nota por parte</h2>${V.pn.map((n,k)=>V.np[k]==null?"":`<div class="parte"><span>${esc(n)}</span><em><i style="width:${V.np[k]}%;background:${cor(V.np[k])}"></i></em><b>${V.np[k]}</b></div>`).join("")}</div>`:""}
+ <div class="blk"><h2>Itens não conformes (${ncI.length})</h2>${ncI.length?ncI.map(([x])=>{const a=fotoNc(x[1]);return `<div class="ncit"><div class="t"><b>${esc(x[1])}</b>${x[3]?'<span class="crit2">CRÍTICO</span>':""}</div>${a&&a.desc?`<div>${esc(a.desc)}</div>`:""}${a&&a.foto?`<img class="fot" src="${a.foto}" alt="Foto do item ${esc(x[1])}">`:""}
+  <div class="meta">${esc(V.pn[x[0]]||"")}${a?" · pendência aberta"+(a.prazo?" · prazo "+br(a.prazo):"")+(a.resp?" · responsável: "+esc(a.resp):""):""}</div></div>`}).join(""):'<p class="meta">Nenhum.</p>'}</div>
+ <div class="blk"><h2>Itens conformes e não aplicáveis (${okI.length})</h2>${(L=>`<ul class="okl">${L.slice(0,5).join("")}</ul>${L.length>5?`<details><summary>Ver os outros ${L.length-5}</summary><ul class="okl">${L.slice(5).join("")}</ul></details>`:""}`)(okI.map(([x])=>`<li class="${x[2]=="na"?"na":"ok"}"><i>${x[2]=="na"?"–":"✓"}</i><span>${esc(x[1])}${x[5]!=null&&x[5]!==""?": <b>"+esc(x[5])+"</b>":""}<br><small style="color:var(--sub)">${esc(V.pn[x[0]]||"")}${x[2]=="na"?" · não se aplica":""}</small></span></li>`))}</div>
+ ${V.fotoEq?`<div class="blk"><h2>Foto do equipamento</h2><img class="fot" src="${V.fotoEq}" alt="Foto do equipamento"></div>`:""}
+ <div class="blk"><h2>Assinaturas</h2>${V.outros.map(o=>`<div class="man"><b>${esc(o.nome)} · ${PAPEL[o.papel]||""}</b><br>${o.st=="ok"?"Concordou em "+dh(o.em):o.st=="ct"?"Não concordou em "+dh(o.em):"Aguardando"+(V.prazo?" · prazo até "+dh(V.prazo):"")}</div>`).join("")}
+  <p class="meta">Código de integridade <span class="code">${esc(V.hash.replace(/(.{4})/g,"$1 ").trim())}</span>. Se o relatório for alterado depois da assinatura, o código muda.</p>
+  <p class="meta so-print">Assinatura eletrônica nos termos da MP 2.200-2/2001 (art. 10, § 2º) e da Lei 14.063/2020. Gerado em ${dh(new Date().toISOString())}.</p></div>`}
+function desenha(){$("#tit").textContent=(V.eq?V.eq+" · ":"")+V.mn;$("#sub").textContent="Relatório da vistoria";$("#sub2").textContent=V.fil+" · "+V.sec+" · "+br(V.data);let h="";
+ const er=`<p class="erro" role="alert">${esc(erro)}</p>`;
+ if(etapa=="rel")h=`<div class="aviso nao-print">Olá, ${esc(V.eu.nome)}. Confira a vistoria abaixo, com as fotos, e diga se concorda.</div>`+rel()+`<div class="col nao-print">${er}
+  <button class="bt" data-a="ok" ${envio?"disabled":""}>${envio?"Enviando…":BIO?"Concordo e assino":"Concordo e assino"}</button>
+  <button class="bt sec" data-a="ct">Não concordo</button><button class="lnk" data-a="pdf">⬇ Baixar PDF</button>
+  <p class="meta" style="text-align:center">${BIO?"Ao assinar, o celular pede a sua digital, o Face ID ou a senha de desbloqueio. A biometria não sai do seu celular.":"Este celular não oferece biometria para sites. A assinatura será registrada com a sua confirmação."}</p></div>`;
+ if(etapa=="semBio")h=`<div class="blk"><h2>Assinar sem biometria</h2><p>${BIO?"A confirmação pela biometria não funcionou neste celular.":"Este celular não oferece biometria para sites."} Você pode assinar com a sua confirmação; fica registrado que foi sem biometria.</p>
+  <label class="ck2"><input type="checkbox" id="ckSb"> Eu, ${esc(V.eu.nome)}, li o relatório e concordo com o resultado da vistoria.</label>${er}
+  <div class="bts"><button class="bt sec" data-a="rel">Voltar</button><button class="bt" data-a="okSb" ${envio?"disabled":""}>${envio?"Enviando…":"Assinar"}</button></div>
+  ${BIO?'<button class="lnk" data-a="reg" style="width:100%">Cadastrar a biometria deste celular e tentar de novo</button>':""}</div>`;
+ if(etapa=="ct"){const it=V.it||[],ord=it.map((x,i)=>[x,i]).sort((a,b)=>(a[0][2]=="nc"?0:1)-(b[0][2]=="nc"?0:1));
+  h=`<div class="blk"><h2>De quais itens você discorda?</h2><p class="meta" style="margin-top:0">Marque os itens e diga o motivo de cada um. O técnico vai verificar no local.</p>
+  ${ord.map(([x,i])=>{const on=CT[i]!=null;return `<div class="ctit ${on?"on":""}"><label><input type="checkbox" data-ct="${i}" ${on?"checked":""}><span>${esc(x[1])}<br><small style="color:var(--sub);font-weight:600">${esc(V.pn[x[0]]||"")} · marcado como ${stTxt(x[2]).toLowerCase()}</small></span></label>${on?`<textarea class="campo" data-ctm="${i}" placeholder="Por que discorda?">${esc(CT[i])}</textarea>`:""}</div>`}).join("")}
+  <p class="rot" style="margin-top:12px">Observação geral (opcional)</p><textarea class="campo" id="ctObs">${esc(CT.obs||"")}</textarea>${er}
+  <div class="bts"><button class="bt sec" data-a="rel">Voltar</button><button class="bt" style="background:linear-gradient(135deg,#dc2626,#ef4444)" data-a="ctEnv" ${envio?"disabled":""}>${envio?"Enviando…":"Enviar"}</button></div></div>`}
+ m.innerHTML=h}
+function geo(){return new Promise(ok=>{if(!navigator.geolocation)return ok(null);const tm=setTimeout(()=>ok(null),6000);navigator.geolocation.getCurrentPosition(p=>{clearTimeout(tm);ok({lat:p.coords.latitude,lon:p.coords.longitude,acc:Math.round(p.coords.accuracy)})},()=>{clearTimeout(tm);ok(null)},{enableHighAccuracy:false,timeout:6000,maximumAge:60000})})}
+const chal=()=>new TextEncoder().encode(V.ch);
+async function registrar(){const u=new Uint8Array(16);crypto.getRandomValues(u);
+ const c=await navigator.credentials.create({publicKey:{challenge:chal(),rp:{name:"VistoriaPro"},user:{id:u,name:V.eu.nome,displayName:V.eu.nome},pubKeyCredParams:[{type:"public-key",alg:-7},{type:"public-key",alg:-257}],authenticatorSelection:{authenticatorAttachment:"platform",userVerification:"required",residentKey:"discouraged"},timeout:90000,attestation:"none"}});
+ const r=c.response;await api("ass.registrar",{t:T,ua:navigator.userAgent,w:{cdj:b64u(r.clientDataJSON),id:c.id,pub:r.getPublicKey?b64u(r.getPublicKey()):"",alg:r.getPublicKeyAlgorithm?r.getPublicKeyAlgorithm():null}});
+ V=(await api("ass.ver",{t:T})).v}
+async function provar(){const c=await navigator.credentials.get({publicKey:{challenge:chal(),allowCredentials:V.creds.map(id=>({type:"public-key",id:b64uDec(id),transports:["internal","hybrid"]})),userVerification:"required",timeout:90000}});
+ const r=c.response;return{cdj:b64u(r.clientDataJSON),ad:b64u(r.authenticatorData),sig:b64u(r.signature),id:c.id}}
+async function assinar(dados){envio=true;erro="";desenha();
+ try{const g=await geo();await api("ass.assinar",Object.assign({t:T,via:VIA,ua:navigator.userAgent,geo:g},dados));
+  fim("✓",dados.acao=="ok"?"Assinatura registrada":"Contestação enviada",dados.acao=="ok"?"Obrigado. O técnico de segurança recebeu a confirmação.":"O técnico de segurança vai verificar no local os itens que você apontou.")}
+ catch(e){envio=false;erro=e.message;desenha()}}
+async function concordo(forcarReg){erro="";if(!BIO){etapa="semBio";desenha();return}
+ envio=true;desenha();
+ try{if(forcarReg||!V.creds.length)await registrar();const w=await provar();envio=false;await assinar({acao:"ok",w})}
+ catch(e){envio=false;if(e&&e.name=="NotAllowedError"){erro="A confirmação foi cancelada ou não reconheceu este celular.";etapa="semBio"}else if(e&&e.name=="InvalidStateError"){erro="";try{V=(await api("ass.ver",{t:T})).v}catch(x){}}else erro=e.message||"Não foi possível confirmar.";if(etapa!="semBio")etapa="rel";desenha()}}
+document.addEventListener("click",async e=>{const z=e.target.closest(".fot");if(z){const d=document.createElement("div");d.className="zoom";d.innerHTML=`<img src="${z.src}" alt="">`;document.body.append(d);return}
+ const zz=e.target.closest(".zoom");if(zz){zz.remove();return}
+ const b=e.target.closest("[data-a]");if(!b||envio)return;const a=b.dataset.a;
+ if(a=="pdf"){const d=document.querySelector("details");if(d)d.open=true;window.print();return}
+ if(a=="rel"||a=="ct"){etapa=a;erro="";desenha();window.scrollTo(0,0);return}
+ if(a=="ok")return concordo(false);
+ if(a=="reg"){etapa="rel";return concordo(true)}
+ if(a=="okSb"){if(!$("#ckSb").checked){erro="Marque a caixa para confirmar.";desenha();return}return assinar({acao:"ok",semBio:1})}
+ if(a=="ctEnv"){CT.obs=$("#ctObs").value.trim();const itens=Object.keys(CT).filter(k=>k!="obs").map(k=>({i:+k,m:String(CT[k]).trim()}));
+  if(itens.some(x=>!x.m)){erro="Diga o motivo de cada item marcado.";desenha();return}
+  if(!itens.length&&!CT.obs){erro="Marque pelo menos um item ou escreva o motivo.";desenha();return}
+  let w=null;if(BIO&&V.creds.length){try{w=await provar()}catch(x){w=null}}
+  return assinar(w?{acao:"ct",itens,obs:CT.obs,w}:{acao:"ct",itens,obs:CT.obs,semBio:1})}});
+document.addEventListener("change",e=>{const t=e.target;if(t.dataset.ct!=null){if(t.checked)CT[t.dataset.ct]="";else delete CT[t.dataset.ct];const o=$("#ctObs");if(o)CT.obs=o.value;desenha()}});
+document.addEventListener("input",e=>{const t=e.target;if(t.dataset.ctm!=null)CT[t.dataset.ctm]=t.value;if(t.id=="ctObs")CT.obs=t.value});
+carregar()})();
+</script>
+</body>
+</html>
